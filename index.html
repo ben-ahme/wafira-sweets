@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>حلويات وافيرا | Wafira Sweets — عدن</title>
+
+  <!-- خطوط عربية عصرية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- مكتبة خريطة تفاعلية خفيفة (Leaflet) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light dark;
+      /* الهوية المعتمدة: الوردي الزهري مع البيج الواضح الدافئ */
+      --bg-page: #F2DFD3;
+      --bg-surface: #FFFDFB;
+      --bg-soft: #F5DCD7;
+      --primary: #C8527C;
+      --primary-hover: #AE3F67;
+      --secondary: #D4978B;
+      --accent: #E285A4;
+      --text-main: #3A202A;
+      --text-muted: #6E4D59;
+      --border-soft: #E2B8C4;
+      --badge-bg: #FFE9B8;
+      --badge-text: #7D4E00;
+      --shadow-card: 0 10px 26px rgba(110, 46, 70, 0.11);
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --radius-sm: 10px;
+    }
+
+    /* وضع ليلي مخصص متناسق مع الوردي والبيج لمنع تشويه الألوان */
+    @media (prefers-color-scheme: dark) {
+      body:not(.force-light) {
+        --bg-page: #1C1418;
+        --bg-surface: #271C21;
+        --bg-soft: #33242B;
+        --primary: #E07A9E;
+        --primary-hover: #F08EB0;
+        --secondary: #C8968B;
+        --accent: #E598B0;
+        --text-main: #FBF2F5;
+        --text-muted: #D5BDC6;
+        --border-soft: #46323B;
+        --badge-bg: #3D3118;
+        --badge-text: #FFD57E;
+        --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      forced-color-adjust: none;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 92px;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* الهيدر والشعار */
+    header {
+      padding: 20px 0 12px;
+    }
+
+    .header-card {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 2px solid var(--border-soft);
+      background-color: var(--bg-soft);
+    }
+
+    .brand-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.75rem;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-soft);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-soft);
+    }
+
+    /* المقدمة */
+    .hero {
+      margin: 18px 0 26px;
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background-color: var(--bg-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .hero h1 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      color: var(--text-main);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 20px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* قسم المنتجات */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.65rem;
+      color: var(--text-main);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+      margin-bottom: 32px;
+    }
+
+    .product-card {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-box {
+      position: relative;
+      height: 250px;
+      background-color: var(--bg-soft);
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .best-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .price-pill {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .view-switcher {
+      display: flex;
+      gap: 8px;
+      padding: 10px 16px 0;
+    }
+
+    .view-btn {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      background-color: var(--bg-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .view-btn.active {
+      background-color: var(--secondary);
+      color: #FFFFFF;
+      border-color: var(--secondary);
+    }
+
+    .product-body {
+      padding: 16px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .product-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .product-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .flavors-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .mix-all-btn {
+      background: none;
+      border: 1px dashed var(--primary);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .flavors-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .flavor-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-soft);
+      background-color: var(--bg-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .flavor-chip.selected {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .selected-preview {
+      background-color: var(--bg-soft);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      border: 1px solid var(--border-soft);
+    }
+
+    .card-footer-row {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-soft);
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qty-num {
+      min-width: 22px;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    /* قسم السلة والتوصيل في عدن */
+    .checkout-panel {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 14px;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .cart-item {
+      background-color: var(--bg-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      background-color: var(--bg-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .cod-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background-color: var(--bg-soft);
+      border: 1.5px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+
+    .cod-option input[type="radio"] {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    .cod-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .cod-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    #adenMap {
+      height: 230px;
+      width: 100%;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-soft);
+      margin-top: 8px;
+      z-index: 1;
+    }
+
+    .delivery-info {
+      background-color: var(--bg-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    .summary-box {
+      border-top: 1.5px dashed var(--border-soft);
+      padding-top: 14px;
+      margin-top: 12px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .summary-total {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* شريط سفلي ثابت للجوال */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: var(--bg-surface);
+      border-top: 1.5px solid var(--border-soft);
+      padding: 10px 16px;
+      z-index: 95;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .sticky-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 16px 14px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: var(--text-main);
+      color: var(--bg-surface);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الهيدر -->
+  <header>
+    <div class="container">
+      <div class="header-card">
+        <div class="brand-box">
+          <img
+            src="./images/logo.jpg"
+            alt="شعار حلويات وافيرا"
+            class="brand-logo"
+            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22><rect width=%2280%22 height=%2280%22 rx=%2218%22 fill=%22%23f5dcd7%22/><text x=%2240%22 y=%2246%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%233a202a%22 font-family=%22sans-serif%22>وافيرا</text></svg>'"
+          />
+          <div>
+            <div class="brand-title">حلويات وافيرا</div>
+            <div class="brand-sub">الشيف وفاء المسبلي • عدن — خور مكسر</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <a href="https://www.instagram.com/ff.ii.r?avpt=enZyazZqNGUxcHo2" target="_blank" rel="noopener" class="btn btn-outline">
+            حساب إنستغرام
+          </a>
+          <a href="#checkoutSection" class="btn btn-primary">
+            أتمم الطلب
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- مقدمة المتجر -->
+    <section class="hero">
+      <span class="hero-tag">تحضير منزلي طازج يومياً في عدن</span>
+      <h1>مذاق شوكولاتة يأسر الحواس</h1>
+      <p>
+        اختر صنفك المفضل، وحدّد نكهة أو أكثر، واطلب التوصيل إلى موقعك في عدن مباشرة عبر واتساب.
+      </p>
+      <a href="#menuSection" class="btn btn-primary">تصفّح القائمة</a>
+    </section>
+
+    <!-- قائمة الحلويات -->
+    <section id="menuSection">
+      <div class="section-header">
+        <h2 class="section-title">قائمة الحلويات</h2>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <!-- السلة وخريطة التوصيل في عدن -->
+    <section id="checkoutSection" class="checkout-panel">
+      <h2 class="section-title">سلة الطلب والتوصيل في عدن</h2>
+      <div class="checkout-grid">
+        <!-- تفاصيل السلة -->
+        <div>
+          <div class="cart-items" id="cartItemsContainer"></div>
+
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>مجموع الحلويات:</span>
+              <strong id="subtotalText">0 ريال يمني</strong>
+            </div>
+            <div class="summary-row">
+              <span>رسوم التوصيل (من خور مكسر):</span>
+              <strong id="deliveryFeeText">0 ريال يمني</strong>
+            </div>
+            <div class="summary-row summary-total">
+              <span>الإجمالي النهائي:</span>
+              <span id="grandTotalText">0 ريال يمني</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- بيانات العميل وتحديد الموقع -->
+        <div>
+          <div class="form-group">
+            <label class="form-label" for="customerName">اسم العميل</label>
+            <input type="text" id="customerName" class="form-control" placeholder="اكتب اسمك" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="customerPhone">رقم الجوال</label>
+            <input type="tel" id="customerPhone" class="form-control" placeholder="مثال: 77xxxxxxx" />
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">طريقة الدفع</span>
+            <label class="cod-option" for="paymentCod">
+              <input type="radio" id="paymentCod" name="paymentMethod" value="الدفع عند الاستلام" checked />
+              <div>
+                <div class="cod-title">الدفع عند الاستلام</div>
+                <div class="cod-desc">ادفع نقداً عند استلام الطلب في عدن.</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="areaSelect">اختر منطقتك في عدن أو حرّك الدبوس على الخريطة</label>
+            <select id="areaSelect" class="form-control">
+              <option value="">-- حدّد المنطقة في عدن --</option>
+              <option value="khormaksar">خور مكسر (1,000 ر.ي)</option>
+              <option value="crater">عدن — كريتر (1,000 ر.ي)</option>
+              <option value="sheikh_othman">الشيخ عثمان (1,000 ر.ي)</option>
+              <option value="maalla">المعلا (1,500 ر.ي)</option>
+              <option value="tawahi">التواهي (1,500 ر.ي)</option>
+              <option value="mansoura">المنصورة (2,000 ر.ي)</option>
+              <option value="mamdara">الممدارة (2,000 ر.ي)</option>
+              <option value="dar_saad">دار سعد (2,000 ر.ي)</option>
+              <option value="bir_ahmed">بئر أحمد (3,000 ر.ي)</option>
+              <option value="khadra">الخضراء (3,000 ر.ي)</option>
+              <option value="buraika">البريقة (3,000 ر.ي)</option>
+            </select>
+          </div>
+
+          <button type="button" id="gpsBtn" class="btn btn-outline" style="width: 100%;">
+            حدّد موقعي الحالي عبر GPS
+          </button>
+
+          <div id="adenMap"></div>
+
+          <div class="delivery-info" id="deliveryInfoBox">
+            اختر منطقتك أو انقر على الخريطة لحساب المسافة وسعر التوصيل من خور مكسر.
+          </div>
+
+          <div class="form-group" style="margin-top: 12px;">
+            <label class="form-label" for="orderNotes">ملاحظات إضافية (اختياري)</label>
+            <input type="text" id="orderNotes" class="form-control" placeholder="وقت التوصيل أو وصف مختصر للشارع" />
+          </div>
+
+          <button type="button" id="sendWhatsappBtn" class="btn btn-primary" style="width: 100%; padding: 13px;">
+            أرسل الطلب عبر واتساب
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- شريط سفلي ثابت -->
+  <div class="sticky-bar">
+    <div class="container sticky-inner">
+      <div>
+        <strong id="stickyCount">0 أصناف</strong> •
+        <span id="stickyTotal">0 ريال يمني</span>
+      </div>
+      <a href="#checkoutSection" class="btn btn-primary">عرض السلة</a>
+    </div>
+  </div>
+
+  <footer>
+    حلويات وافيرا • عدن — خور مكسر • واتساب: 780676329
+  </footer>
+
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    const STORE_CONFIG = {
+      whatsappNumber: "967780676329",
+      currency: "ريال يمني",
+      origin: { name: "خور مكسر، عدن", lat: 12.7856, lng: 45.0187 }
+    };
+
+    const PRODUCTS = [
+      {
+        id: "biscuit-balls",
+        name: "طبق كرات البسكويت",
+        price: 4000,
+        bestSeller: true,
+        description: "كرات بسكويت غنية ومغطاة بصوصات فاخرة ومكسرات مختارة.",
+        images: [
+          { label: "صورة العرض", src: "./images/biscuit-1.jpg" },
+          { label: "صورة التغليف", src: "./images/biscuit-2.jpg" }
+        ],
+        flavors: ["شوكولاتة", "نوتيلا", "لوتس", "بيستاشيو", "فستق"]
+      },
+      {
+        id: "brownies",
+        name: "طبق البراونيز الفاخر",
+        price: 4500,
+        bestSeller: false,
+        description: "قطع براونيز غنية بالشوكولاتة مع خطوط صوصات حسب اختيارك.",
+        images: [
+          { label: "صورة العرض", src: "./images/brownies-1.jpg" },
+          { label: "صورة التغليف", src: "./images/brownies-2.jpg" }
+        ],
+        flavors: ["شوكولاتة", "نوتيلا", "لوتس", "بيستاشيو"]
+      }
+    ];
+
+    const ADEN_ZONES = {
+      khormaksar: { label: "خور مكسر", lat: 12.7856, lng: 45.0187, fee: 1000 },
+      crater: { label: "عدن — كريتر", lat: 12.7795, lng: 45.0367, fee: 1000 },
+      sheikh_othman: { label: "الشيخ عثمان", lat: 12.8384, lng: 45.0023, fee: 1000 },
+      maalla: { label: "المعلا", lat: 12.7966, lng: 45.0145, fee: 1500 },
+      tawahi: { label: "التواهي", lat: 12.7736, lng: 44.9834, fee: 1500 },
+      mansoura: { label: "المنصورة", lat: 12.8482, lng: 44.9896, fee: 2000 },
+      mamdara: { label: "الممدارة", lat: 12.8740, lng: 45.0250, fee: 2000 },
+      dar_saad: { label: "دار سعد", lat: 12.9050, lng: 44.9750, fee: 2000 },
+      bir_ahmed: { label: "بئر أحمد", lat: 12.8680, lng: 44.8480, fee: 3000 },
+      khadra: { label: "الخضراء", lat: 12.8920, lng: 44.9150, fee: 3000 },
+      buraika: { label: "البريقة", lat: 12.7880, lng: 44.7820, fee: 3000 }
+    };
+
+    const state = {
+      activeImageIndex: { "biscuit-balls": 0, brownies: 0 },
+      selectedFlavors: {
+        "biscuit-balls": ["نوتيلا"],
+        brownies: ["شوكولاتة"]
+      },
+      quantities: {
+        "biscuit-balls": 1,
+        brownies: 1
+      },
+      cart: [],
+      location: null
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function formatPrice(num) {
+      return `${Number(num).toLocaleString("en-US")} ${STORE_CONFIG.currency}`;
+    }
+
+    // رسم المنتجات
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      grid.innerHTML = "";
+
+      PRODUCTS.forEach((prod) => {
+        const imgIdx = state.activeImageIndex[prod.id] || 0;
+        const currentImg = prod.images[imgIdx];
+        const chosen = state.selectedFlavors[prod.id] || [];
+        const qty = state.quantities[prod.id] || 1;
+        const allSelected = chosen.length === prod.flavors.length;
+
+        const card = document.createElement("article");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div class="gallery-box">
+            <img
+              src="${currentImg.src}"
+              alt="${prod.name} - ${currentImg.label}"
+              class="gallery-img"
+              onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22250%22><rect width=%22400%22 height=%22250%22 fill=%22%23f5dcd7%22/><text x=%22200%22 y=%22125%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22%233a202a%22 font-family=%22sans-serif%22>${encodeURIComponent(prod.name)}</text></svg>'"
+            />
+            ${prod.bestSeller ? `<span class="best-badge">الأكثر مبيعاً</span>` : ""}
+            <span class="price-pill">${formatPrice(prod.price)}</span>
+          </div>
+
+          <div class="view-switcher">
+            ${prod.images.map((im, i) => `
+              <button type="button" class="view-btn ${i === imgIdx ? "active" : ""}" onclick="setProductImage('${prod.id}', ${i})">
+                ${im.label}
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="product-body">
+            <h3 class="product-name">${prod.name}</h3>
+            <p class="product-desc">${prod.description}</p>
+
+            <div class="flavors-top">
+              <span>اختر النكهات:</span>
+              <button type="button" class="mix-all-btn" onclick="toggleAllFlavors('${prod.id}')">
+                ${allSelected ? "إلغاء الكل" : "كل النكهات"}
+              </button>
+            </div>
+
+            <div class="flavors-list">
+              ${prod.flavors.map((fl) => {
+                const isSel = chosen.includes(fl);
+                return `
+                  <button type="button" class="flavor-chip ${isSel ? "selected" : ""}" onclick="toggleFlavor('${prod.id}', '${fl}')">
+                    ${fl}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="selected-preview">
+              <strong>المحدد:</strong> ${chosen.length ? chosen.join("، ") : "لم يحدد نكهة بعد"}
+            </div>
+
+            <div class="card-footer-row">
+              <div class="qty-box">
+                <button type="button" class="qty-btn" onclick="changeQty('${prod.id}', -1)">-</button>
+                <span class="qty-num">${qty}</span>
+                <button type="button" class="qty-btn" onclick="changeQty('${prod.id}', 1)">+</button>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="addToCart('${prod.id}')">
+                أضف للسلة
+              </button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    window.setProductImage = (id, idx) => {
+      state.activeImageIndex[id] = idx;
+      renderProducts();
+    };
+
+    window.toggleFlavor = (id, flavor) => {
+      const list = state.selectedFlavors[id];
+      const index = list.indexOf(flavor);
+      if (index > -1) {
+        list.splice(index, 1);
+      } else {
+        list.push(flavor);
+      }
+      renderProducts();
+    };
+
+    window.toggleAllFlavors = (id) => {
+      const prod = PRODUCTS.find((p) => p.id === id);
+      if (state.selectedFlavors[id].length === prod.flavors.length) {
+        state.selectedFlavors[id] = [];
+      } else {
+        state.selectedFlavors[id] = [...prod.flavors];
+      }
+      renderProducts();
+    };
+
+    window.changeQty = (id, delta) => {
+      const next = (state.quantities[id] || 1) + delta;
+      state.quantities[id] = Math.max(1, next);
+      renderProducts();
+    };
+
+    window.addToCart = (id) => {
+      const prod = PRODUCTS.find((p) => p.id === id);
+      const flavors = state.selectedFlavors[id];
+      if (!flavors.length) {
+        showToast("اختر نكهة واحدة على الأقل");
+        return;
+      }
+      const qty = state.quantities[id] || 1;
+      state.cart.push({
+        uid: Date.now() + Math.random(),
+        productId: prod.id,
+        name: prod.name,
+        price: prod.price,
+        qty,
+        flavors: [...flavors]
+      });
+      renderCart();
+      showToast(`أضيف ${prod.name} إلى السلة`);
+    };
+
+    window.removeCartItem = (uid) => {
+      state.cart = state.cart.filter((item) => item.uid !== uid);
+      renderCart();
+    };
+
+    function renderCart() {
+      const container = document.getElementById("cartItemsContainer");
+      if (!state.cart.length) {
+        container.innerHTML = `<p class="product-desc">السلة فارغة حالياً — اختر صنفاً وأضفه للبدء.</p>`;
+      } else {
+        container.innerHTML = state.cart.map((item) => `
+          <div class="cart-item">
+            <div>
+              <strong>${item.qty}× ${item.name}</strong>
+              <div class="product-desc">النكهات: ${item.flavors.join("، ")}</div>
+              <div style="font-weight:700; margin-top:4px;">${formatPrice(item.price * item.qty)}</div>
+            </div>
+            <button type="button" class="remove-btn" onclick="removeCartItem(${item.uid})">حذف</button>
+          </div>
+        `).join("");
+      }
+
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const deliveryFee = state.location ? state.location.fee : 0;
+      const grandTotal = subtotal + deliveryFee;
+
+      document.getElementById("subtotalText").textContent = formatPrice(subtotal);
+      document.getElementById("deliveryFeeText").textContent = state.location ? formatPrice(deliveryFee) : "حدّد الموقع";
+      document.getElementById("grandTotalText").textContent = formatPrice(grandTotal);
+
+      const count = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("stickyCount").textContent = `${count} أصناف`;
+      document.getElementById("stickyTotal").textContent = formatPrice(grandTotal);
+    }
+
+    // حساب المسافة (Haversine) وتحديد رسوم التوصيل من خور مكسر
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const toRad = (d) => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function calculateDeliveryFee(lat, lng, matchedZone = null) {
+      const dist = Number(haversineKm(STORE_CONFIG.origin.lat, STORE_CONFIG.origin.lng, lat, lng).toFixed(1));
+      let fee = 1000;
+      let zoneLabel = matchedZone ? matchedZone.label : "موقع محدد في عدن";
+
+      if (matchedZone) {
+        fee = matchedZone.fee;
+      } else if (dist <= 6.5) {
+        fee = 1000;
+        zoneLabel = "قريب من خور مكسر";
+      } else if (dist <= 11.5) {
+        fee = 2000;
+        zoneLabel = "متوسط / مجاور للمنصورة والممدارة";
+      } else {
+        fee = 3000;
+        zoneLabel = "بعيد في عدن";
+      }
+
+      state.location = { lat, lng, zoneName: zoneLabel, fee, distanceKm: dist };
+      document.getElementById("deliveryInfoBox").innerHTML = `
+        <strong>المنطقة:</strong> ${zoneLabel}<br/>
+        <strong>المسافة التقريبية من خور مكسر:</strong> ${dist} كم<br/>
+        <strong>رسوم التوصيل:</strong> ${formatPrice(fee)}
+      `;
+      renderCart();
+    }
+
+    // تهيئة الخريطة
+    let map, marker;
+    function initMap() {
+      map = L.map("adenMap").setView([12.805, 45.015], 12);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "© OpenStreetMap"
+      }).addTo(map);
+
+      marker = L.marker([STORE_CONFIG.origin.lat, STORE_CONFIG.origin.lng], { draggable: true }).addTo(map);
+
+      marker.on("dragend", () => {
+        const pos = marker.getLatLng();
+        calculateDeliveryFee(pos.lat, pos.lng);
+      });
+
+      map.on("click", (e) => {
+        marker.setLatLng(e.latlng);
+        calculateDeliveryFee(e.latlng.lat, e.latlng.lng);
+      });
+    }
+
+    document.getElementById("areaSelect").addEventListener("change", (e) => {
+      const key = e.target.value;
+      if (!key || !ADEN_ZONES[key]) return;
+      const z = ADEN_ZONES[key];
+      if (map && marker) {
+        map.setView([z.lat, z.lng], 13);
+        marker.setLatLng([z.lat, z.lng]);
+      }
+      calculateDeliveryFee(z.lat, z.lng, z);
+    });
+
+    document.getElementById("gpsBtn").addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        showToast("المتصفح لا يدعم GPS");
+        return;
+      }
+      showToast("جاري تحديد موقعك...");
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          if (map && marker) {
+            map.setView([latitude, longitude], 14);
+            marker.setLatLng([latitude, longitude]);
+          }
+          calculateDeliveryFee(latitude, longitude);
+        },
+        () => showToast("تعذّر الوصول للموقع، اختر من القائمة أو الخريطة")
+      );
+    });
+
+    // إرسال الطلب عبر واتساب
+    document.getElementById("sendWhatsappBtn").addEventListener("click", () => {
+      if (!state.cart.length) {
+        showToast("أضف صنفاً واحداً على الأقل للسلة");
+        return;
+      }
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const notes = document.getElementById("orderNotes").value.trim();
+      const selectedPayment = document.querySelector('input[name="paymentMethod"]:checked');
+
+      if (!name) {
+        showToast("اكتب اسم العميل");
+        return;
+      }
+      if (!selectedPayment) {
+        showToast("حدّد طريقة الدفع");
+        return;
+      }
+      if (!state.location) {
+        showToast("حدّد موقع التوصيل في عدن");
+        return;
+      }
+
+      const subtotal = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const delivery = state.location.fee;
+      const total = subtotal + delivery;
+      const mapLink = `https://maps.google.com/?q=${state.location.lat},${state.location.lng}`;
+
+      const itemsText = state.cart
+        .map((i) => `• ${i.qty}× ${i.name} (${i.flavors.join("، ")}) — ${formatPrice(i.price * i.qty)}`)
+        .join("\n");
+
+      const message =
+`طلب جديد — حلويات وافيرا
+الاسم: ${name}
+${phone ? `الجوال: ${phone}\n` : ""}طريقة الدفع: ${selectedPayment.value}
+الطلبات:
+${itemsText}
+
+مجموع الحلويات: ${formatPrice(subtotal)}
+التوصيل (${state.location.zoneName} — ${state.location.distanceKm} كم): ${formatPrice(delivery)}
+الإجمالي: ${formatPrice(total)}
+موقع التوصيل: ${mapLink}
+${notes ? `ملاحظات: ${notes}` : ""}`;
+
+      const url = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener");
+    });
+
+    renderProducts();
+    renderCart();
+    initMap();
+  </script>
+</body>
+</html>
