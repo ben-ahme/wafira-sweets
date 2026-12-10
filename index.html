@@ -173,6 +173,36 @@
       font-size: 0.82rem;
     }
 
+    /* قفل إداري هادئ في الزاوية لا يشتت انتباه العميل */
+    .corner-lock-btn {
+      position: fixed;
+      bottom: 72px;
+      left: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-surface);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.35;
+      z-index: 90;
+      transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .corner-lock-btn:hover,
+    .corner-lock-btn:focus-visible {
+      opacity: 1;
+      color: var(--primary);
+      border-color: var(--primary);
+      transform: scale(1.06);
+    }
+
     /* المقدمة */
     .hero {
       margin: 18px 0 26px;
@@ -800,9 +830,6 @@
           <a href="https://www.instagram.com/ff.ii.r?avpt=enZyazZqNGUxcHo2" target="_blank" rel="noopener" class="btn btn-outline">
             إنستغرام
           </a>
-          <button type="button" id="openAdminBtn" class="btn btn-outline">
-            لوحة الإدارة
-          </button>
           <a href="#checkoutSection" class="btn btn-primary">
             أتمم الطلب
           </a>
@@ -970,6 +997,17 @@
       </div>
     </section>
   </main>
+
+  <!-- قفل إداري صغير في الزاوية -->
+  <button
+    type="button"
+    id="openAdminBtn"
+    class="corner-lock-btn"
+    title="دخول الإدارة"
+    aria-label="دخول الإدارة"
+  >
+    🔒
+  </button>
 
   <!-- نافذة لوحة التحكم -->
   <div class="modal-backdrop" id="adminModal">
