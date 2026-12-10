@@ -31,13 +31,13 @@
       --border-soft: #E2B8C4;
       --badge-bg: #FFE9B8;
       --badge-text: #7D4E00;
+      --danger: #B91C1C;
       --shadow-card: 0 10px 26px rgba(110, 46, 70, 0.11);
       --radius-lg: 22px;
       --radius-md: 15px;
       --radius-sm: 10px;
     }
 
-    /* وضع ليلي مخصص متناسق مع الوردي والبيج لمنع تشويه الألوان */
     @media (prefers-color-scheme: dark) {
       body:not(.force-light) {
         --bg-page: #1C1418;
@@ -52,6 +52,7 @@
         --border-soft: #46323B;
         --badge-bg: #3D3118;
         --badge-text: #FFD57E;
+        --danger: #F87171;
         --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.35);
       }
     }
@@ -72,7 +73,7 @@
     }
 
     .container {
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
       padding: 0 16px;
     }
@@ -134,10 +135,10 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: var(--radius-sm);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       text-decoration: none;
       border: none;
@@ -162,6 +163,14 @@
       background-color: var(--bg-soft);
       color: var(--text-main);
       border: 1.5px solid var(--border-soft);
+    }
+
+    .btn-danger {
+      background-color: transparent;
+      color: var(--danger);
+      border: 1.5px solid var(--danger);
+      padding: 6px 12px;
+      font-size: 0.82rem;
     }
 
     /* المقدمة */
@@ -202,13 +211,14 @@
       font-size: 0.98rem;
     }
 
-    /* قسم المنتجات */
+    /* العناوين والأقسام */
     .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 16px;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .section-title {
@@ -406,16 +416,17 @@
       font-weight: 800;
     }
 
-    /* قسم السلة والتوصيل في عدن */
-    .checkout-panel {
+    /* اللوحات العامة (السلة، التقييمات، الإدارة) */
+    .panel-box {
       background-color: var(--bg-surface);
       border: 1.5px solid var(--border-soft);
       border-radius: var(--radius-lg);
       padding: 22px;
       box-shadow: var(--shadow-card);
+      margin-bottom: 28px;
     }
 
-    .checkout-grid {
+    .two-col-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 24px;
@@ -472,6 +483,11 @@
       font-size: 0.92rem;
     }
 
+    textarea.form-control {
+      resize: vertical;
+      min-height: 85px;
+    }
+
     .cod-option {
       display: flex;
       align-items: flex-start;
@@ -503,12 +519,29 @@
     }
 
     #adenMap {
-      height: 230px;
+      height: 240px;
       width: 100%;
       border-radius: var(--radius-md);
       border: 1.5px solid var(--border-soft);
       margin-top: 8px;
       z-index: 1;
+    }
+
+    .tiers-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .tier-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--text-muted);
     }
 
     .delivery-info {
@@ -539,6 +572,159 @@
       color: var(--primary);
     }
 
+    /* آراء وتقييمات الزبائن */
+    .stars-picker {
+      display: flex;
+      gap: 6px;
+    }
+
+    .star-btn {
+      font-size: 1.45rem;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      cursor: pointer;
+      color: #C7B2B8;
+      line-height: 1;
+    }
+
+    .star-btn.active {
+      color: #E59E00;
+      border-color: #E59E00;
+      background-color: var(--badge-bg);
+    }
+
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 420px;
+      overflow-y: auto;
+    }
+
+    .review-card {
+      background-color: var(--bg-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .review-stars {
+      color: #E59E00;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .review-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+      color: var(--primary);
+    }
+
+    /* لوحة التحكم (Modal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(35, 15, 24, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+      border-bottom: 1.5px solid var(--border-soft);
+      padding-bottom: 12px;
+    }
+
+    .admin-tab {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      background-color: var(--bg-soft);
+      color: var(--text-main);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .admin-tab.active {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .admin-section {
+      display: none;
+    }
+
+    .admin-section.active {
+      display: block;
+    }
+
+    .admin-prod-row {
+      background-color: var(--bg-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tier-edit-row {
+      display: grid;
+      grid-template-columns: 1fr 130px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+      background-color: var(--bg-soft);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+    }
+
     /* شريط سفلي ثابت للجوال */
     .sticky-bar {
       position: fixed;
@@ -553,7 +739,7 @@
     }
 
     .sticky-inner {
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -563,7 +749,7 @@
 
     footer {
       text-align: center;
-      padding: 26px 16px 14px;
+      padding: 20px 16px 14px;
       color: var(--text-muted);
       font-size: 0.88rem;
     }
@@ -582,7 +768,7 @@
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
-      z-index: 120;
+      z-index: 300;
     }
 
     .toast.show {
@@ -612,8 +798,11 @@
 
         <div class="header-actions">
           <a href="https://www.instagram.com/ff.ii.r?avpt=enZyazZqNGUxcHo2" target="_blank" rel="noopener" class="btn btn-outline">
-            حساب إنستغرام
+            إنستغرام
           </a>
+          <button type="button" id="openAdminBtn" class="btn btn-outline">
+            لوحة الإدارة
+          </button>
           <a href="#checkoutSection" class="btn btn-primary">
             أتمم الطلب
           </a>
@@ -630,7 +819,10 @@
       <p>
         اختر صنفك المفضل، وحدّد نكهة أو أكثر، واطلب التوصيل إلى موقعك في عدن مباشرة عبر واتساب.
       </p>
-      <a href="#menuSection" class="btn btn-primary">تصفّح القائمة</a>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <a href="#menuSection" class="btn btn-primary">تصفّح القائمة</a>
+        <a href="#reviewsSection" class="btn btn-outline">آراء الزبائن</a>
+      </div>
     </section>
 
     <!-- قائمة الحلويات -->
@@ -642,9 +834,9 @@
     </section>
 
     <!-- السلة وخريطة التوصيل في عدن -->
-    <section id="checkoutSection" class="checkout-panel">
+    <section id="checkoutSection" class="panel-box">
       <h2 class="section-title">سلة الطلب والتوصيل في عدن</h2>
-      <div class="checkout-grid">
+      <div class="two-col-grid">
         <!-- تفاصيل السلة -->
         <div>
           <div class="cart-items" id="cartItemsContainer"></div>
@@ -655,8 +847,8 @@
               <strong id="subtotalText">0 ريال يمني</strong>
             </div>
             <div class="summary-row">
-              <span>رسوم التوصيل (من خور مكسر):</span>
-              <strong id="deliveryFeeText">0 ريال يمني</strong>
+              <span>رسوم التوصيل (بالكيلومتر من خور مكسر):</span>
+              <strong id="deliveryFeeText">حدّد الموقع</strong>
             </div>
             <div class="summary-row summary-total">
               <span>الإجمالي النهائي:</span>
@@ -689,20 +881,20 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="areaSelect">اختر منطقتك في عدن أو حرّك الدبوس على الخريطة</label>
+            <label class="form-label" for="areaSelect">اختر أقرب نقطة في عدن أو حرّك الدبوس على الخريطة (الحساب بالكيلومتر)</label>
             <select id="areaSelect" class="form-control">
-              <option value="">-- حدّد المنطقة في عدن --</option>
-              <option value="khormaksar">خور مكسر (1,000 ر.ي)</option>
-              <option value="crater">عدن — كريتر (1,000 ر.ي)</option>
-              <option value="sheikh_othman">الشيخ عثمان (1,000 ر.ي)</option>
-              <option value="maalla">المعلا (1,500 ر.ي)</option>
-              <option value="tawahi">التواهي (1,500 ر.ي)</option>
-              <option value="mansoura">المنصورة (2,000 ر.ي)</option>
-              <option value="mamdara">الممدارة (2,000 ر.ي)</option>
-              <option value="dar_saad">دار سعد (2,000 ر.ي)</option>
-              <option value="bir_ahmed">بئر أحمد (3,000 ر.ي)</option>
-              <option value="khadra">الخضراء (3,000 ر.ي)</option>
-              <option value="buraika">البريقة (3,000 ر.ي)</option>
+              <option value="">-- اختر لتقريب الخريطة ثم حدّد موقعك بدقة --</option>
+              <option value="khormaksar">خور مكسر</option>
+              <option value="maalla">المعلا</option>
+              <option value="crater">عدن — كريتر</option>
+              <option value="sheikh_othman">الشيخ عثمان</option>
+              <option value="tawahi">التواهي</option>
+              <option value="mansoura">المنصورة</option>
+              <option value="mamdara">الممدارة</option>
+              <option value="dar_saad">دار سعد</option>
+              <option value="khadra">الخضراء</option>
+              <option value="bir_ahmed">بئر أحمد</option>
+              <option value="buraika">البريقة</option>
             </select>
           </div>
 
@@ -712,8 +904,10 @@
 
           <div id="adenMap"></div>
 
+          <div class="tiers-legend" id="tiersLegend"></div>
+
           <div class="delivery-info" id="deliveryInfoBox">
-            اختر منطقتك أو انقر على الخريطة لحساب المسافة وسعر التوصيل من خور مكسر.
+            انقر على الخريطة أو حرّك الدبوس إلى موقعك لحساب المسافة الدقيقة بالكيلومترات من خور مكسر.
           </div>
 
           <div class="form-group" style="margin-top: 12px;">
@@ -727,7 +921,182 @@
         </div>
       </div>
     </section>
+
+    <!-- قسم آراء وتقييمات الزبائن -->
+    <section id="reviewsSection" class="panel-box">
+      <div class="section-header">
+        <h2 class="section-title">آراء وتقييمات الزبائن</h2>
+        <span class="hero-tag" id="avgRatingBadge" style="margin-bottom:0;">التقييم العام: 5.0 ★</span>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- نموذج إضافة تقييم -->
+        <div>
+          <div class="form-group">
+            <label class="form-label" for="reviewProduct">اختر الصنف الذي جرّبته</label>
+            <select id="reviewProduct" class="form-control"></select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">تقييمك للمذاق والجودة</label>
+            <div class="stars-picker" id="starsPicker">
+              <button type="button" class="star-btn active" data-val="1">★</button>
+              <button type="button" class="star-btn active" data-val="2">★</button>
+              <button type="button" class="star-btn active" data-val="3">★</button>
+              <button type="button" class="star-btn active" data-val="4">★</button>
+              <button type="button" class="star-btn active" data-val="5">★</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reviewerName">اسمك</label>
+            <input type="text" id="reviewerName" class="form-control" placeholder="اكتب اسمك أو لقبك" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reviewComment">رأيك في المذاق والصنف</label>
+            <textarea id="reviewComment" class="form-control" placeholder="اكتب انطباعك عن الطعم، التغليف، أو التوصيل..."></textarea>
+          </div>
+
+          <button type="button" id="submitReviewBtn" class="btn btn-primary" style="width: 100%;">
+            انشر التقييم
+          </button>
+        </div>
+
+        <!-- قائمة التعليقات -->
+        <div>
+          <div class="reviews-list" id="reviewsList"></div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- نافذة لوحة التحكم -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-card">
+      <div class="section-header" style="margin-bottom: 8px;">
+        <h2 class="section-title">لوحة تحكم حلويات وافيرا</h2>
+        <button type="button" id="closeAdminBtn" class="btn btn-outline">إغلاق</button>
+      </div>
+
+      <!-- شاشة تسجيل الدخول للوحة -->
+      <div id="adminLoginView">
+        <p class="product-desc" style="margin-bottom: 14px;">
+          أدخل كلمة المرور لإدارة الأصناف، الصور، النكهات، وأسعار التوصيل.
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="adminPasswordInput">كلمة المرور</label>
+          <input type="password" id="adminPasswordInput" class="form-control" placeholder="أدخل كلمة المرور" />
+        </div>
+        <button type="button" id="adminLoginBtn" class="btn btn-primary">دخول</button>
+      </div>
+
+      <!-- محتوى اللوحة بعد تسجيل الدخول -->
+      <div id="adminDashboardView" style="display: none;">
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab active" data-tab="tabProducts">الأصناف والمنتجات</button>
+          <button type="button" class="admin-tab" data-tab="tabDelivery">أسعار التوصيل (كم)</button>
+          <button type="button" class="admin-tab" data-tab="tabReviews">إدارة التعليقات</button>
+          <button type="button" class="admin-tab" data-tab="tabSecurity">كلمة السر والنسخ</button>
+        </div>
+
+        <!-- تبويب المنتجات -->
+        <div id="tabProducts" class="admin-section active">
+          <h3 style="margin-bottom: 10px;" id="productFormTitle">إضافة صنف جديد</h3>
+          <input type="hidden" id="editProductId" value="" />
+
+          <div class="two-col-grid" style="margin-top: 0; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="prodNameInput">اسم الصنف / المنتج</label>
+              <input type="text" id="prodNameInput" class="form-control" placeholder="مثال: كيكة التمر الفاخرة" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prodPriceInput">السعر (ريال يمني)</label>
+              <input type="number" id="prodPriceInput" class="form-control" placeholder="مثال: 5000" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prodDescInput">وصف الصنف</label>
+            <input type="text" id="prodDescInput" class="form-control" placeholder="وصف مختصر للمكونات أو التقديم" />
+          </div>
+
+          <div class="two-col-grid" style="margin-top: 0; gap: 12px;">
+            <div class="form-group">
+              <label class="form-label" for="prodImg1Input">صورة العرض (رابط أو اسم ملف أو ارفع من الجهاز)</label>
+              <input type="text" id="prodImg1Input" class="form-control" placeholder="./cake-1.jpg" />
+              <input type="file" id="prodImg1File" accept="image/*" style="margin-top: 6px; font-size: 0.82rem;" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prodImg2Input">صورة التغليف (رابط أو اسم ملف أو ارفع من الجهاز)</label>
+              <input type="text" id="prodImg2Input" class="form-control" placeholder="./cake-2.jpg" />
+              <input type="file" id="prodImg2File" accept="image/*" style="margin-top: 6px; font-size: 0.82rem;" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prodFlavorsInput">نكهات الصنف (افصل بينها بفاصلة ، )</label>
+            <input type="text" id="prodFlavorsInput" class="form-control" placeholder="شوكولاتة، نوتيلا، لوتس، بيستاشيو، كراميل" />
+          </div>
+
+          <div class="form-group" style="display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" id="prodBestSellerInput" style="width:18px; height:18px; accent-color:var(--primary);" />
+            <label for="prodBestSellerInput" style="font-weight:700; cursor:pointer;">تمييز الصنف بشارة "الأكثر مبيعاً"</label>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom: 20px;">
+            <button type="button" id="saveProductBtn" class="btn btn-primary">حفظ الصنف</button>
+            <button type="button" id="cancelEditBtn" class="btn btn-outline" style="display:none;">إلغاء التعديل</button>
+          </div>
+
+          <h3 style="margin-bottom: 10px;">الأصناف الحالية (تعديل أو حذف)</h3>
+          <div id="adminProductsList"></div>
+        </div>
+
+        <!-- تبويب أسعار التوصيل -->
+        <div id="tabDelivery" class="admin-section">
+          <p class="product-desc" style="margin-bottom: 12px;">
+            تُحسب المسافة تلقائياً بالكيلومتر من <strong>خور مكسر — عدن</strong> وفق الشرائح الخمس التالية:
+          </p>
+          <div id="deliveryTiersEditor"></div>
+          <button type="button" id="saveTiersBtn" class="btn btn-primary" style="margin-top: 10px;">
+            حفظ أسعار التوصيل
+          </button>
+        </div>
+
+        <!-- تبويب إدارة التعليقات -->
+        <div id="tabReviews" class="admin-section">
+          <p class="product-desc" style="margin-bottom: 12px;">
+            يمكنك مراجعة تعليقات الزبائن وحذف أي تعليق غير مناسب.
+          </p>
+          <div id="adminReviewsList"></div>
+        </div>
+
+        <!-- تبويب كلمة السر والتصدير -->
+        <div id="tabSecurity" class="admin-section">
+          <h3 style="margin-bottom: 10px;">تغيير كلمة مرور لوحة الإدارة</h3>
+          <div class="form-group">
+            <label class="form-label" for="newPassInput">كلمة المرور الجديدة</label>
+            <input type="password" id="newPassInput" class="form-control" placeholder="اكتب كلمة مرور جديدة" />
+          </div>
+          <button type="button" id="changePassBtn" class="btn btn-primary" style="margin-bottom: 22px;">
+            تحديث كلمة المرور
+          </button>
+
+          <hr style="border:none; border-top:1.5px dashed var(--border-soft); margin: 16px 0;" />
+
+          <h3 style="margin-bottom: 8px;">مشاركة التعديلات مع جميع الزبائن</h3>
+          <p class="product-desc" style="margin-bottom: 10px;">
+            التعديلات تحفظ فوراً على هذا الجهاز. لنشرها لكل زبائن الموقع على Cloudflare، انسخ البيانات وأرسلها لتحديث ملف الموقع، أو استعد الإعدادات الافتراضية.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="exportDataBtn" class="btn btn-outline">نسخ بيانات المنتجات والأسعار</button>
+            <button type="button" id="resetDefaultBtn" class="btn btn-danger">استعادة الإعدادات الافتراضية</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- شريط سفلي ثابت -->
   <div class="sticky-bar">
@@ -747,13 +1116,20 @@
   <div class="toast" id="toastMsg"></div>
 
   <script>
+    const STORAGE_KEYS = {
+      products: "wafira_products_v2",
+      tiers: "wafira_delivery_tiers_v2",
+      reviews: "wafira_reviews_v2",
+      password: "wafira_admin_pass_v2"
+    };
+
     const STORE_CONFIG = {
       whatsappNumber: "967780676329",
       currency: "ريال يمني",
       origin: { name: "خور مكسر، عدن", lat: 12.7856, lng: 45.0187 }
     };
 
-    const PRODUCTS = [
+    const DEFAULT_PRODUCTS = [
       {
         id: "biscuit-balls",
         name: "طبق كرات البسكويت",
@@ -780,56 +1156,107 @@
       }
     ];
 
-    const ADEN_ZONES = {
-      khormaksar: { label: "خور مكسر", lat: 12.7856, lng: 45.0187, fee: 1000 },
-      crater: { label: "عدن — كريتر", lat: 12.7795, lng: 45.0367, fee: 1000 },
-      sheikh_othman: { label: "الشيخ عثمان", lat: 12.8384, lng: 45.0023, fee: 1000 },
-      maalla: { label: "المعلا", lat: 12.7966, lng: 45.0145, fee: 1500 },
-      tawahi: { label: "التواهي", lat: 12.7736, lng: 44.9834, fee: 1500 },
-      mansoura: { label: "المنصورة", lat: 12.8482, lng: 44.9896, fee: 2000 },
-      mamdara: { label: "الممدارة", lat: 12.8740, lng: 45.0250, fee: 2000 },
-      dar_saad: { label: "دار سعد", lat: 12.9050, lng: 44.9750, fee: 2000 },
-      bir_ahmed: { label: "بئر أحمد", lat: 12.8680, lng: 44.8480, fee: 3000 },
-      khadra: { label: "الخضراء", lat: 12.8920, lng: 44.9150, fee: 3000 },
-      buraika: { label: "البريقة", lat: 12.7880, lng: 44.7820, fee: 3000 }
+    /* الشرائح الخمس للتوصيل بالكيلومترات من خور مكسر */
+    const DEFAULT_DELIVERY_TIERS = [
+      { id: "t1", label: "0 إلى 4 كم (قريب جداً من خور مكسر)", maxKm: 4, fee: 1000 },
+      { id: "t2", label: "أكثر من 4 إلى 8 كم", maxKm: 8, fee: 1500 },
+      { id: "t3", label: "أكثر من 8 إلى 13 كم", maxKm: 13, fee: 2000 },
+      { id: "t4", label: "أكثر من 13 إلى 18 كم", maxKm: 18, fee: 2500 },
+      { id: "t5", label: "أكثر من 18 كم (المناطق الأبعد في عدن)", maxKm: 999, fee: 3000 }
+    ];
+
+    const DEFAULT_REVIEWS = [
+      {
+        id: "rev-1",
+        productName: "طبق كرات البسكويت",
+        rating: 5,
+        author: "أم عبدالله — خور مكسر",
+        comment: "طعم ولا أروع وتغليف مرتب جداً، النوتيلا والبيستاشيو ممتازة.",
+        date: "2026-12-08"
+      },
+      {
+        id: "rev-2",
+        productName: "طبق البراونيز الفاخر",
+        rating: 5,
+        author: "سارة — المنصورة",
+        comment: "البراونيز طري وغني بالشوكولاتة ووصل طازج في الوقت المحدد.",
+        date: "2026-12-09"
+      }
+    ];
+
+    /* نقاط مرجعية لتقريب الخريطة فقط، بينما السعر يحسب بالكيلومتر الفعلي */
+    const ADEN_MAP_POINTS = {
+      khormaksar: { label: "خور مكسر", lat: 12.7856, lng: 45.0187 },
+      maalla: { label: "المعلا", lat: 12.7966, lng: 45.0145 },
+      crater: { label: "عدن — كريتر", lat: 12.7795, lng: 45.0367 },
+      sheikh_othman: { label: "الشيخ عثمان", lat: 12.8384, lng: 45.0023 },
+      tawahi: { label: "التواهي", lat: 12.7736, lng: 44.9834 },
+      mansoura: { label: "المنصورة", lat: 12.8482, lng: 44.9896 },
+      mamdara: { label: "الممدارة", lat: 12.8740, lng: 45.0250 },
+      dar_saad: { label: "دار سعد", lat: 12.9050, lng: 44.9750 },
+      khadra: { label: "الخضراء", lat: 12.8920, lng: 44.9150 },
+      bir_ahmed: { label: "بئر أحمد", lat: 12.8680, lng: 44.8480 },
+      buraika: { label: "البريقة", lat: 12.7880, lng: 44.7820 }
     };
 
+    function loadData(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+      } catch {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function saveData(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
+    }
+
+    let products = loadData(STORAGE_KEYS.products, DEFAULT_PRODUCTS);
+    let deliveryTiers = loadData(STORAGE_KEYS.tiers, DEFAULT_DELIVERY_TIERS);
+    let reviews = loadData(STORAGE_KEYS.reviews, DEFAULT_REVIEWS);
+
     const state = {
-      activeImageIndex: { "biscuit-balls": 0, brownies: 0 },
-      selectedFlavors: {
-        "biscuit-balls": ["نوتيلا"],
-        brownies: ["شوكولاتة"]
-      },
-      quantities: {
-        "biscuit-balls": 1,
-        brownies: 1
-      },
+      activeImageIndex: {},
+      selectedFlavors: {},
+      quantities: {},
       cart: [],
-      location: null
+      location: null,
+      selectedRating: 5,
+      isAdminLoggedIn: false
     };
+
+    function syncProductState() {
+      products.forEach((p) => {
+        if (state.activeImageIndex[p.id] === undefined) state.activeImageIndex[p.id] = 0;
+        if (!state.selectedFlavors[p.id]) state.selectedFlavors[p.id] = p.flavors.length ? [p.flavors[0]] : [];
+        if (!state.quantities[p.id]) state.quantities[p.id] = 1;
+      });
+    }
 
     function showToast(msg) {
       const el = document.getElementById("toastMsg");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2400);
+      setTimeout(() => el.classList.remove("show"), 2500);
     }
 
     function formatPrice(num) {
       return `${Number(num).toLocaleString("en-US")} ${STORE_CONFIG.currency}`;
     }
 
-    // رسم المنتجات
+    /* رسم المنتجات */
     function renderProducts() {
+      syncProductState();
       const grid = document.getElementById("productsGrid");
       grid.innerHTML = "";
 
-      PRODUCTS.forEach((prod) => {
+      products.forEach((prod) => {
         const imgIdx = state.activeImageIndex[prod.id] || 0;
-        const currentImg = prod.images[imgIdx];
+        const currentImg = prod.images[imgIdx] || prod.images[0];
         const chosen = state.selectedFlavors[prod.id] || [];
         const qty = state.quantities[prod.id] || 1;
-        const allSelected = chosen.length === prod.flavors.length;
+        const allSelected = prod.flavors.length > 0 && chosen.length === prod.flavors.length;
 
         const card = document.createElement("article");
         card.className = "product-card";
@@ -868,7 +1295,7 @@
               ${prod.flavors.map((fl) => {
                 const isSel = chosen.includes(fl);
                 return `
-                  <button type="button" class="flavor-chip ${isSel ? "selected" : ""}" onclick="toggleFlavor('${prod.id}', '${fl}')">
+                  <button type="button" class="flavor-chip ${isSel ? "selected" : ""}" onclick="toggleFlavor('${prod.id}', '${fl.replace(/'/g, "\\'")}')">
                     ${fl}
                   </button>
                 `;
@@ -893,6 +1320,8 @@
         `;
         grid.appendChild(card);
       });
+
+      updateReviewProductDropdown();
     }
 
     window.setProductImage = (id, idx) => {
@@ -903,16 +1332,14 @@
     window.toggleFlavor = (id, flavor) => {
       const list = state.selectedFlavors[id];
       const index = list.indexOf(flavor);
-      if (index > -1) {
-        list.splice(index, 1);
-      } else {
-        list.push(flavor);
-      }
+      if (index > -1) list.splice(index, 1);
+      else list.push(flavor);
       renderProducts();
     };
 
     window.toggleAllFlavors = (id) => {
-      const prod = PRODUCTS.find((p) => p.id === id);
+      const prod = products.find((p) => p.id === id);
+      if (!prod) return;
       if (state.selectedFlavors[id].length === prod.flavors.length) {
         state.selectedFlavors[id] = [];
       } else {
@@ -928,8 +1355,9 @@
     };
 
     window.addToCart = (id) => {
-      const prod = PRODUCTS.find((p) => p.id === id);
-      const flavors = state.selectedFlavors[id];
+      const prod = products.find((p) => p.id === id);
+      if (!prod) return;
+      const flavors = state.selectedFlavors[id] || [];
       if (!flavors.length) {
         showToast("اختر نكهة واحدة على الأقل");
         return;
@@ -982,7 +1410,7 @@
       document.getElementById("stickyTotal").textContent = formatPrice(grandTotal);
     }
 
-    // حساب المسافة (Haversine) وتحديد رسوم التوصيل من خور مكسر
+    /* حساب المسافة الدقيقة بالكيلومترات (Haversine) وتطبيق الشرائح الخمس */
     function haversineKm(lat1, lon1, lat2, lon2) {
       const R = 6371;
       const toRad = (d) => (d * Math.PI) / 180;
@@ -995,63 +1423,82 @@
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
-    function calculateDeliveryFee(lat, lng, matchedZone = null) {
-      const dist = Number(haversineKm(STORE_CONFIG.origin.lat, STORE_CONFIG.origin.lng, lat, lng).toFixed(1));
-      let fee = 1000;
-      let zoneLabel = matchedZone ? matchedZone.label : "موقع محدد في عدن";
+    function renderTiersLegend() {
+      const legend = document.getElementById("tiersLegend");
+      legend.innerHTML = deliveryTiers.map((t, idx) => {
+        const prevMax = idx === 0 ? 0 : deliveryTiers[idx - 1].maxKm;
+        const rangeText = idx === deliveryTiers.length - 1
+          ? `+${prevMax} كم`
+          : `${prevMax}–${t.maxKm} كم`;
+        return `<span class="tier-pill">${rangeText}: ${Number(t.fee).toLocaleString("en-US")} ر.ي</span>`;
+      }).join("");
+    }
 
-      if (matchedZone) {
-        fee = matchedZone.fee;
-      } else if (dist <= 6.5) {
-        fee = 1000;
-        zoneLabel = "قريب من خور مكسر";
-      } else if (dist <= 11.5) {
-        fee = 2000;
-        zoneLabel = "متوسط / مجاور للمنصورة والممدارة";
-      } else {
-        fee = 3000;
-        zoneLabel = "بعيد في عدن";
+    function calculateDeliveryByKm(lat, lng, hintName = "") {
+      const dist = Number(haversineKm(STORE_CONFIG.origin.lat, STORE_CONFIG.origin.lng, lat, lng).toFixed(2));
+      let matchedTier = deliveryTiers[deliveryTiers.length - 1];
+
+      for (let i = 0; i < deliveryTiers.length; i++) {
+        if (dist <= Number(deliveryTiers[i].maxKm)) {
+          matchedTier = deliveryTiers[i];
+          break;
+        }
       }
+
+      const fee = Number(matchedTier.fee);
+      const zoneLabel = hintName || matchedTier.label;
 
       state.location = { lat, lng, zoneName: zoneLabel, fee, distanceKm: dist };
       document.getElementById("deliveryInfoBox").innerHTML = `
-        <strong>المنطقة:</strong> ${zoneLabel}<br/>
-        <strong>المسافة التقريبية من خور مكسر:</strong> ${dist} كم<br/>
+        <strong>المسافة الدقيقة من خور مكسر:</strong> ${dist} كم<br/>
+        <strong>الشريحة المطبقة:</strong> ${matchedTier.label}<br/>
         <strong>رسوم التوصيل:</strong> ${formatPrice(fee)}
       `;
       renderCart();
     }
 
-    // تهيئة الخريطة
+    /* تهيئة الخريطة */
     let map, marker;
     function initMap() {
+      if (typeof L === "undefined") {
+        document.getElementById("deliveryInfoBox").textContent = "اختر المنطقة من القائمة أعلاه لحساب المسافة وسعر التوصيل.";
+        return;
+      }
       map = L.map("adenMap").setView([12.805, 45.015], 12);
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: "© OpenStreetMap"
       }).addTo(map);
 
+      /* علامة ثابتة لمقر المتجر في خور مكسر */
+      L.circleMarker([STORE_CONFIG.origin.lat, STORE_CONFIG.origin.lng], {
+        radius: 7,
+        color: "#C8527C",
+        fillColor: "#C8527C",
+        fillOpacity: 0.9
+      }).addTo(map).bindPopup("مقر حلويات وافيرا — خور مكسر");
+
       marker = L.marker([STORE_CONFIG.origin.lat, STORE_CONFIG.origin.lng], { draggable: true }).addTo(map);
 
       marker.on("dragend", () => {
         const pos = marker.getLatLng();
-        calculateDeliveryFee(pos.lat, pos.lng);
+        calculateDeliveryByKm(pos.lat, pos.lng);
       });
 
       map.on("click", (e) => {
         marker.setLatLng(e.latlng);
-        calculateDeliveryFee(e.latlng.lat, e.latlng.lng);
+        calculateDeliveryByKm(e.latlng.lat, e.latlng.lng);
       });
     }
 
     document.getElementById("areaSelect").addEventListener("change", (e) => {
       const key = e.target.value;
-      if (!key || !ADEN_ZONES[key]) return;
-      const z = ADEN_ZONES[key];
+      if (!key || !ADEN_MAP_POINTS[key]) return;
+      const pt = ADEN_MAP_POINTS[key];
       if (map && marker) {
-        map.setView([z.lat, z.lng], 13);
-        marker.setLatLng([z.lat, z.lng]);
+        map.setView([pt.lat, pt.lng], 14);
+        marker.setLatLng([pt.lat, pt.lng]);
       }
-      calculateDeliveryFee(z.lat, z.lng, z);
+      calculateDeliveryByKm(pt.lat, pt.lng, pt.label);
     });
 
     document.getElementById("gpsBtn").addEventListener("click", () => {
@@ -1064,16 +1511,16 @@
         (pos) => {
           const { latitude, longitude } = pos.coords;
           if (map && marker) {
-            map.setView([latitude, longitude], 14);
+            map.setView([latitude, longitude], 15);
             marker.setLatLng([latitude, longitude]);
           }
-          calculateDeliveryFee(latitude, longitude);
+          calculateDeliveryByKm(latitude, longitude, "موقعي الحالي (GPS)");
         },
-        () => showToast("تعذّر الوصول للموقع، اختر من القائمة أو الخريطة")
+        () => showToast("تعذّر الوصول للموقع، انقر على الخريطة لتحديد موقعك")
       );
     });
 
-    // إرسال الطلب عبر واتساب
+    /* إرسال الطلب عبر واتساب */
     document.getElementById("sendWhatsappBtn").addEventListener("click", () => {
       if (!state.cart.length) {
         showToast("أضف صنفاً واحداً على الأقل للسلة");
@@ -1088,12 +1535,8 @@
         showToast("اكتب اسم العميل");
         return;
       }
-      if (!selectedPayment) {
-        showToast("حدّد طريقة الدفع");
-        return;
-      }
       if (!state.location) {
-        showToast("حدّد موقع التوصيل في عدن");
+        showToast("حدّد موقع التوصيل على الخريطة أو القائمة");
         return;
       }
 
@@ -1109,12 +1552,12 @@
       const message =
 `طلب جديد — حلويات وافيرا
 الاسم: ${name}
-${phone ? `الجوال: ${phone}\n` : ""}طريقة الدفع: ${selectedPayment.value}
+${phone ? `الجوال: ${phone}\n` : ""}طريقة الدفع: ${selectedPayment ? selectedPayment.value : "الدفع عند الاستلام"}
 الطلبات:
 ${itemsText}
 
 مجموع الحلويات: ${formatPrice(subtotal)}
-التوصيل (${state.location.zoneName} — ${state.location.distanceKm} كم): ${formatPrice(delivery)}
+التوصيل (${state.location.distanceKm} كم من خور مكسر): ${formatPrice(delivery)}
 الإجمالي: ${formatPrice(total)}
 موقع التوصيل: ${mapLink}
 ${notes ? `ملاحظات: ${notes}` : ""}`;
@@ -1123,8 +1566,319 @@ ${notes ? `ملاحظات: ${notes}` : ""}`;
       window.open(url, "_blank", "noopener");
     });
 
+    /* قسم آراء وتقييمات الزبائن */
+    function updateReviewProductDropdown() {
+      const sel = document.getElementById("reviewProduct");
+      sel.innerHTML = products.map((p) => `<option value="${p.name}">${p.name}</option>`).join("");
+    }
+
+    document.querySelectorAll("#starsPicker .star-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = Number(btn.dataset.val);
+        state.selectedRating = val;
+        document.querySelectorAll("#starsPicker .star-btn").forEach((b) => {
+          b.classList.toggle("active", Number(b.dataset.val) <= val);
+        });
+      });
+    });
+
+    function renderReviews() {
+      const listEl = document.getElementById("reviewsList");
+      const badgeEl = document.getElementById("avgRatingBadge");
+
+      if (!reviews.length) {
+        listEl.innerHTML = `<p class="product-desc">لا توجد تقييمات بعد — كن أول من يشارك رأيه في مذاق وافيرا!</p>`;
+        badgeEl.textContent = "التقييم العام: 5.0 ★";
+        return;
+      }
+
+      const avg = (reviews.reduce((s, r) => s + Number(r.rating), 0) / reviews.length).toFixed(1);
+      badgeEl.textContent = `التقييم العام: ${avg} ★ (${reviews.length})`;
+
+      listEl.innerHTML = reviews.map((rev) => {
+        const stars = "★".repeat(rev.rating) + "☆".repeat(5 - rev.rating);
+        return `
+          <div class="review-card">
+            <div class="review-head">
+              <div>
+                <strong>${rev.author}</strong>
+                <span class="review-tag">${rev.productName}</span>
+              </div>
+              <span class="review-stars">${stars}</span>
+            </div>
+            <p class="product-desc" style="color: var(--text-main);">${rev.comment}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("submitReviewBtn").addEventListener("click", () => {
+      const productName = document.getElementById("reviewProduct").value;
+      const author = document.getElementById("reviewerName").value.trim() || "زبون وافيرا";
+      const comment = document.getElementById("reviewComment").value.trim();
+
+      if (!comment) {
+        showToast("اكتب تعليقك حول المذاق أو الصنف");
+        return;
+      }
+
+      reviews.unshift({
+        id: "rev-" + Date.now(),
+        productName,
+        rating: state.selectedRating,
+        author,
+        comment,
+        date: new Date().toISOString().slice(0, 10)
+      });
+
+      saveData(STORAGE_KEYS.reviews, reviews);
+      document.getElementById("reviewComment").value = "";
+      renderReviews();
+      showToast("شكراً لمشاركتك رأيك!");
+    });
+
+    /* لوحة تحكم صاحبة المشروع */
+    function getAdminPassword() {
+      return localStorage.getItem(STORAGE_KEYS.password) || "wafira2026";
+    }
+
+    const adminModal = document.getElementById("adminModal");
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+      adminModal.classList.add("open");
+      if (state.isAdminLoggedIn) {
+        document.getElementById("adminLoginView").style.display = "none";
+        document.getElementById("adminDashboardView").style.display = "block";
+        renderAdminDashboard();
+      }
+    });
+
+    document.getElementById("closeAdminBtn").addEventListener("click", () => {
+      adminModal.classList.remove("open");
+    });
+
+    document.getElementById("adminLoginBtn").addEventListener("click", () => {
+      const entered = document.getElementById("adminPasswordInput").value;
+      if (entered === getAdminPassword()) {
+        state.isAdminLoggedIn = true;
+        document.getElementById("adminPasswordInput").value = "";
+        document.getElementById("adminLoginView").style.display = "none";
+        document.getElementById("adminDashboardView").style.display = "block";
+        renderAdminDashboard();
+        showToast("تم الدخول للوحة الإدارة");
+      } else {
+        showToast("كلمة المرور غير صحيحة");
+      }
+    });
+
+    document.querySelectorAll(".admin-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".admin-tab").forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".admin-section").forEach((s) => s.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.tab).classList.add("active");
+      });
+    });
+
+    /* قراءة الصور المرفوعة من الجهاز وتحويلها إلى DataURL */
+    function bindImageUpload(fileInputId, textInputId) {
+      document.getElementById(fileInputId).addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          document.getElementById(textInputId).value = reader.result;
+          showToast("تم تحميل الصورة بنجاح");
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    bindImageUpload("prodImg1File", "prodImg1Input");
+    bindImageUpload("prodImg2File", "prodImg2Input");
+
+    function resetProductForm() {
+      document.getElementById("editProductId").value = "";
+      document.getElementById("productFormTitle").textContent = "إضافة صنف جديد";
+      document.getElementById("prodNameInput").value = "";
+      document.getElementById("prodPriceInput").value = "";
+      document.getElementById("prodDescInput").value = "";
+      document.getElementById("prodImg1Input").value = "";
+      document.getElementById("prodImg2Input").value = "";
+      document.getElementById("prodFlavorsInput").value = "";
+      document.getElementById("prodBestSellerInput").checked = false;
+      document.getElementById("cancelEditBtn").style.display = "none";
+    }
+
+    document.getElementById("cancelEditBtn").addEventListener("click", resetProductForm);
+
+    document.getElementById("saveProductBtn").addEventListener("click", () => {
+      const editId = document.getElementById("editProductId").value;
+      const name = document.getElementById("prodNameInput").value.trim();
+      const price = Number(document.getElementById("prodPriceInput").value);
+      const description = document.getElementById("prodDescInput").value.trim() || "تحضير منزلي طازج من حلويات وافيرا.";
+      const img1 = document.getElementById("prodImg1Input").value.trim() || "./logo.jpg";
+      const img2 = document.getElementById("prodImg2Input").value.trim() || img1;
+      const flavorsRaw = document.getElementById("prodFlavorsInput").value.trim();
+      const bestSeller = document.getElementById("prodBestSellerInput").checked;
+
+      if (!name || !price || price <= 0) {
+        showToast("أدخل اسم الصنف والسعر بشكل صحيح");
+        return;
+      }
+
+      const flavors = flavorsRaw
+        ? flavorsRaw.split(/[،,]/).map((s) => s.trim()).filter(Boolean)
+        : ["نكهة أصلية"];
+
+      const productObj = {
+        id: editId || "prod-" + Date.now(),
+        name,
+        price,
+        bestSeller,
+        description,
+        images: [
+          { label: "صورة العرض", src: img1 },
+          { label: "صورة التغليف", src: img2 }
+        ],
+        flavors
+      };
+
+      if (editId) {
+        const idx = products.findIndex((p) => p.id === editId);
+        if (idx > -1) products[idx] = productObj;
+        state.selectedFlavors[editId] = [flavors[0]];
+        showToast("تم تعديل الصنف بنجاح");
+      } else {
+        products.push(productObj);
+        showToast("تمت إضافة الصنف الجديد");
+      }
+
+      saveData(STORAGE_KEYS.products, products);
+      resetProductForm();
+      renderProducts();
+      renderAdminDashboard();
+    });
+
+    window.editAdminProduct = (id) => {
+      const p = products.find((item) => item.id === id);
+      if (!p) return;
+      document.getElementById("editProductId").value = p.id;
+      document.getElementById("productFormTitle").textContent = `تعديل: ${p.name}`;
+      document.getElementById("prodNameInput").value = p.name;
+      document.getElementById("prodPriceInput").value = p.price;
+      document.getElementById("prodDescInput").value = p.description;
+      document.getElementById("prodImg1Input").value = p.images[0]?.src || "";
+      document.getElementById("prodImg2Input").value = p.images[1]?.src || "";
+      document.getElementById("prodFlavorsInput").value = p.flavors.join("، ");
+      document.getElementById("prodBestSellerInput").checked = Boolean(p.bestSeller);
+      document.getElementById("cancelEditBtn").style.display = "inline-flex";
+    };
+
+    window.deleteAdminProduct = (id) => {
+      if (products.length <= 1) {
+        showToast("يجب الإبقاء على صنف واحد على الأقل");
+        return;
+      }
+      products = products.filter((p) => p.id !== id);
+      saveData(STORAGE_KEYS.products, products);
+      renderProducts();
+      renderAdminDashboard();
+      showToast("تم حذف الصنف");
+    };
+
+    window.deleteAdminReview = (id) => {
+      reviews = reviews.filter((r) => r.id !== id);
+      saveData(STORAGE_KEYS.reviews, reviews);
+      renderReviews();
+      renderAdminDashboard();
+      showToast("تم حذف التعليق");
+    };
+
+    function renderAdminDashboard() {
+      /* قائمة المنتجات في اللوحة */
+      const prodListEl = document.getElementById("adminProductsList");
+      prodListEl.innerHTML = products.map((p) => `
+        <div class="admin-prod-row">
+          <div>
+            <strong>${p.name}</strong> — <span style="color:var(--primary); font-weight:700;">${formatPrice(p.price)}</span>
+            <div class="product-desc">النكهات: ${p.flavors.join("، ")}</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-outline" style="padding:6px 12px; font-size:0.82rem;" onclick="editAdminProduct('${p.id}')">تعديل</button>
+            <button type="button" class="btn btn-danger" onclick="deleteAdminProduct('${p.id}')">حذف</button>
+          </div>
+        </div>
+      `).join("");
+
+      /* محرر شرائح التوصيل الخمس */
+      const tiersEl = document.getElementById("deliveryTiersEditor");
+      tiersEl.innerHTML = deliveryTiers.map((t, idx) => `
+        <div class="tier-edit-row">
+          <div><strong>${t.label}</strong></div>
+          <input type="number" class="form-control tier-fee-input" data-idx="${idx}" value="${t.fee}" />
+        </div>
+      `).join("");
+
+      /* إدارة التعليقات */
+      const revAdminEl = document.getElementById("adminReviewsList");
+      revAdminEl.innerHTML = reviews.length
+        ? reviews.map((r) => `
+            <div class="admin-prod-row">
+              <div>
+                <strong>${r.author}</strong> (${r.productName} • ${r.rating}★)
+                <div class="product-desc">${r.comment}</div>
+              </div>
+              <button type="button" class="btn btn-danger" onclick="deleteAdminReview('${r.id}')">حذف</button>
+            </div>
+          `).join("")
+        : `<p class="product-desc">لا توجد تعليقات حالياً.</p>`;
+    }
+
+    document.getElementById("saveTiersBtn").addEventListener("click", () => {
+      document.querySelectorAll(".tier-fee-input").forEach((inp) => {
+        const idx = Number(inp.dataset.idx);
+        const val = Number(inp.value);
+        if (val >= 0) deliveryTiers[idx].fee = val;
+      });
+      saveData(STORAGE_KEYS.tiers, deliveryTiers);
+      renderTiersLegend();
+      if (state.location) {
+        calculateDeliveryByKm(state.location.lat, state.location.lng, state.location.zoneName);
+      }
+      showToast("تم حفظ أسعار التوصيل الجديدة");
+    });
+
+    document.getElementById("changePassBtn").addEventListener("click", () => {
+      const np = document.getElementById("newPassInput").value.trim();
+      if (np.length < 4) {
+        showToast("كلمة المرور يجب أن تكون 4 أحرف على الأقل");
+        return;
+      }
+      localStorage.setItem(STORAGE_KEYS.password, np);
+      document.getElementById("newPassInput").value = "";
+      showToast("تم تحديث كلمة المرور بنجاح");
+    });
+
+    document.getElementById("exportDataBtn").addEventListener("click", () => {
+      const payload = JSON.stringify({ products, deliveryTiers }, null, 2);
+      navigator.clipboard?.writeText(payload);
+      showToast("تم نسخ بيانات المنتجات والأسعار للحافظة");
+    });
+
+    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEYS.products);
+      localStorage.removeItem(STORAGE_KEYS.tiers);
+      products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      deliveryTiers = JSON.parse(JSON.stringify(DEFAULT_DELIVERY_TIERS));
+      renderProducts();
+      renderTiersLegend();
+      renderAdminDashboard();
+      showToast("تمت استعادة الإعدادات الافتراضية");
+    });
+
     renderProducts();
     renderCart();
+    renderTiersLegend();
+    renderReviews();
     initMap();
   </script>
 </body>
